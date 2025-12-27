@@ -20,8 +20,6 @@ const mongoOptions = {
   retryWrites: true,
   w: 'majority',
   retryReads: true,
-  ssl: process.env.NODE_ENV === 'production',
-  tlsAllowInvalidCertificates: false,
   connectTimeoutMS: 10000,
   bufferCommands: false,
   autoIndex: process.env.NODE_ENV !== 'production',
