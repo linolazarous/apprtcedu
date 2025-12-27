@@ -32,7 +32,7 @@ fs.readdirSync(routesPath).forEach(async (file) => {
   }
 });
 
-// Health Check Route
+// Health Check Routes
 router.get('/', (req, res) => {
   res.status(200).json({
     success: true,
@@ -40,6 +40,16 @@ router.get('/', (req, res) => {
     version: '1.0.0',
     environment: process.env.NODE_ENV || 'development',
     provider: 'DigitalOcean App Platform',
+  });
+});
+
+router.get('/health', (req, res) => {
+  res.status(200).json({
+    success: true,
+    status: 'healthy',
+    message: 'API is running',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
   });
 });
 
